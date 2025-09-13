@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Baymax: AI Health Companion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .flow-arrow {
+            font-size: 2rem;
+            line-height: 1;
+            color: #94D2BD;
+        }
+    </style>
+</head>
+<body class="bg-gray-50" style="background-color: #F0F8FF;">
+    <main class="container mx-auto p-4 md:p-8">
+        
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold mb-2" style="color: #005F73;">Project Baymax</h1>
+            <p class="text-xl text-gray-600" style="color: #0A9396;">Your Personal AI Health Companion for a Healthier Indonesia</p>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <div class="lg:col-span-3 bg-white rounded-lg shadow-lg p-6">
+                <h2 class="text-2xl font-bold text-center mb-4" style="color: #005F73;">The Modern Healthcare Dilemma in Indonesia</h2>
+                <p class="text-center text-gray-600 max-w-3xl mx-auto mb-6">Access to reliable health information is critical, yet many face challenges. Misinformation online and overburdened clinics create a gap between concern and care. Baymax is designed to fill this gap.</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                    <div class="bg-blue-50 p-4 rounded-lg" style="background-color: #E0F2F1;">
+                        <div class="text-5xl font-bold" style="color: #0A9396;">78%</div>
+                        <p class="mt-2 text-gray-700">Of internet users admit to self-diagnosing using search engines first.</p>
+                    </div>
+                    <div class="bg-blue-50 p-4 rounded-lg" style="background-color: #E0F2F1;">
+                        <div class="text-5xl font-bold" style="color: #0A9396;">45%</div>
+                        <p class="mt-2 text-gray-700">Resulting consultations are for minor issues that could be self-managed.</p>
+                    </div>
+                    <div class="bg-blue-50 p-4 rounded-lg" style="background-color: #E0F2F1;">
+                        <div class="text-5xl font-bold" style="color: #0A9396;">3 in 5</div>
+                        <p class="mt-2 text-gray-700">People feel increased anxiety after searching symptoms online.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-3 bg-white rounded-lg shadow-lg p-6">
+                <h2 class="text-2xl font-bold text-center mb-4" style="color: #005F73;">How Baymax Works: An Empathetic User Journey</h2>
+                <div class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-4 text-center">
+                    <div class="flex flex-col items-center">
+                        <div class="text-4xl mb-2">🗣️</div>
+                        <h3 class="font-semibold" style="color: #0A9396;">1. User Voices a Concern</h3>
+                        <p class="text-sm text-gray-600">"I have had a headache for two days."</p>
+                    </div>
+                    <div class="flow-arrow transform md:rotate-0 rotate-90">&rarr;</div>
+                    <div class="flex flex-col items-center">
+                         <div class="text-4xl mb-2">🤖</div>
+                        <h3 class="font-semibold" style="color: #0A9396;">2. Baymax Asks & Listens</h3>
+                        <p class="text-sm text-gray-600">AI asks clarifying questions about symptoms and intensity.</p>
+                    </div>
+                     <div class="flow-arrow transform md:rotate-0 rotate-90">&rarr;</div>
+                    <div class="flex flex-col items-center">
+                         <div class="text-4xl mb-2">📝</div>
+                        <h3 class="font-semibold" style="color: #0A9396;">3. Information & Journaling</h3>
+                        <p class="text-sm text-gray-600">Provides safe info and automatically logs the conversation.</p>
+                    </div>
+                     <div class="flow-arrow transform md:rotate-0 rotate-90">&rarr;</div>
+                    <div class="flex flex-col items-center">
+                         <div class="text-4xl mb-2">❤️‍🩹</div>
+                        <h3 class="font-semibold" style="color: #0A9396;">4. Monitor & Recommend</h3>
+                        <p class="text-sm text-gray-600">Follows up daily and advises a doctor visit when necessary.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="md:col-span-1 lg:col-span-2 bg-white rounded-lg shadow-lg p-6">
+                <h3 class="text-xl font-bold text-center mb-4" style="color: #005F73;">Baymax vs. Traditional Health Searches</h3>
+                <p class="text-center text-gray-600 mb-4">Unlike a static search engine, Baymax offers a dynamic, supportive experience designed to reduce anxiety and improve outcomes.</p>
+                <div class="chart-container">
+                    <canvas id="featureComparisonChart"></canvas>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-lg p-6 flex flex-col justify-center">
+                <h3 class="text-xl font-bold text-center mb-4" style="color: #005F73;">Initial Symptom Reporting Channels</h3>
+                 <p class="text-center text-gray-600 mb-4">Baymax aims to shift behavior from unreliable sources towards a safer, more structured first step in a user's health journey.</p>
+                <div class="chart-container">
+                    <canvas id="symptomChannelsChart"></canvas>
+                </div>
+            </div>
+
+            <div class="lg:col-span-3 bg-white rounded-lg shadow-lg p-6">
+                <h2 class="text-2xl font-bold text-center mb-4" style="color: #005F73;">Projected Impact: A Healthier Ecosystem</h2>
+                <p class="text-center text-gray-600 max-w-3xl mx-auto mb-6">By empowering users and providing a reliable first point of contact, Baymax can create a positive ripple effect across the entire healthcare system.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                     <div>
+                        <h3 class="text-xl font-bold text-center mb-4" style="color: #005F73;">Improved Health Metrics</h3>
+                        <p class="text-center text-gray-600 mb-4">Baymax targets key areas for improvement, from personal empowerment to system-wide efficiency.</p>
+                        <div class="chart-container">
+                            <canvas id="impactRadarChart"></canvas>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-center mb-4" style="color: #005F73;">Reduced Non-Urgent Clinic Visits</h3>
+                         <p class="text-center text-gray-600 mb-4">Guiding users with minor issues towards self-care can free up critical resources for those in greater need.</p>
+                        <div class="chart-container">
+                            <canvas id="clinicVisitsChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lg:col-span-3 bg-white rounded-lg shadow-lg p-6">
+                 <h2 class="text-2xl font-bold text-center mb-4" style="color: #005F73;">Technology Powering Baymax</h2>
+                 <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                    <div class="p-4 rounded-lg bg-gray-100">
+                        <h4 class="font-bold" style="color: #0A9396;">Frontend</h4>
+                        <p class="text-gray-600">React (PWA)</p>
+                    </div>
+                    <div class="p-4 rounded-lg bg-gray-100">
+                        <h4 class="font-bold" style="color: #0A9396;">Backend</h4>
+                        <p class="text-gray-600">Python (Flask)</p>
+                    </div>
+                    <div class="p-4 rounded-lg bg-gray-100">
+                        <h4 class="font-bold" style="color: #0A9396;">AI & NLP</h4>
+                        <p class="text-gray-600">Google Gemini</p>
+                    </div>
+                    <div class="p-4 rounded-lg bg-gray-100">
+                        <h4 class="font-bold" style="color: #0A9396;">Database</h4>
+                        <p class="text-gray-600">Firestore</p>
+                    </div>
+                 </div>
+            </div>
+
+        </div>
+        
+        <footer class="text-center mt-12 py-4">
+            <p class="text-gray-500">An Entry for DigiHack 2025: AI for Good, Empowering Innovation with Telkom Group.</p>
+        </footer>
+
+    </main>
+
+    <script>
+        const wrapLabel = (label) => {
+            const maxLength = 16;
+            if (label.length <= maxLength) {
+                return label;
+            }
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = '';
+            words.forEach(word => {
+                if ((currentLine + ' ' + word).trim().length > maxLength) {
+                    lines.push(currentLine.trim());
+                    currentLine = word;
+                } else {
+                    currentLine = (currentLine + ' ' + word).trim();
+                }
+            });
+            if (currentLine) {
+                lines.push(currentLine.trim());
+            }
+            return lines;
+        };
+
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+              return label.join(' ');
+            } else {
+              return label;
+            }
+        };
+        
+        const sharedChartOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                },
+                tooltip: {
+                    callbacks: {
+                        title: tooltipTitleCallback
+                    }
+                }
+            },
+        };
+
+        window.onload = function () {
+            const featureComparisonCtx = document.getElementById('featureComparisonChart').getContext('2d');
+            new Chart(featureComparisonCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Personalized Questions', 'Symptom Journaling', 'Proactive Follow-up', 'Anxiety Reduction'],
+                    datasets: [{
+                        label: 'Project Baymax',
+                        data: [9, 8.5, 9.5, 8],
+                        backgroundColor: '#0A9396',
+                        borderColor: '#005F73',
+                        borderWidth: 1
+                    }, {
+                        label: 'Standard Search',
+                        data: [1, 0, 0, 2],
+                        backgroundColor: '#94D2BD',
+                        borderColor: '#0A9396',
+                        borderWidth: 1
+                    }]
+                },
+                options: { ...sharedChartOptions,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 10,
+                            title: { display: true, text: 'Feature Score (1-10)'}
+                        }
+                    }
+                }
+            });
+
+            const symptomChannelsCtx = document.getElementById('symptomChannelsChart').getContext('2d');
+            new Chart(symptomChannelsCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Search Engine', 'Asking Friends/Family', 'Ignoring Symptoms', 'Direct Doctor Visit'],
+                    datasets: [{
+                        data: [48, 30, 12, 10],
+                        backgroundColor: ['#0A9396', '#94D2BD', '#EE9B00', '#005F73'],
+                        hoverOffset: 4
+                    }]
+                },
+                options: { ...sharedChartOptions }
+            });
+
+            const impactRadarCtx = document.getElementById('impactRadarChart').getContext('2d');
+            new Chart(impactRadarCtx, {
+                type: 'radar',
+                data: {
+                    labels: ['Health Literacy', 'Accessibility', 'System Efficiency', 'User Empowerment', 'Data Insight'],
+                    datasets: [{
+                        label: 'Projected Improvement',
+                        data: [8, 9, 7, 9, 6],
+                        fill: true,
+                        backgroundColor: 'rgba(10, 147, 150, 0.2)',
+                        borderColor: '#0A9396',
+                        pointBackgroundColor: '#0A9396',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: '#0A9396'
+                    }]
+                },
+                options: { ...sharedChartOptions,
+                    scales: {
+                        r: {
+                            beginAtZero: true,
+                            max: 10
+                        }
+                    }
+                }
+            });
+
+            const clinicVisitsCtx = document.getElementById('clinicVisitsChart').getContext('2d');
+            new Chart(clinicVisitsCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Q1', 'Q2', 'Q3', 'Q4', 'Year 2', 'Year 3'],
+                    datasets: [{
+                        label: 'Non-Urgent Visits Index',
+                        data: [100, 95, 88, 82, 70, 60],
+                        fill: true,
+                        borderColor: '#CA6702',
+                        backgroundColor: 'rgba(238, 155, 0, 0.2)',
+                        tension: 0.1
+                    }]
+                },
+                options: { ...sharedChartOptions,
+                    scales: {
+                        y: {
+                           title: { display: true, text: 'Visit Index (Base 100)'}
+                        }
+                    }
+                }
+            });
+        };
+    </script>
+</body>
+</html>
